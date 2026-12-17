@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: "¿Con qué tecnologías trabajan?",
-    a: "Frontend y full-stack con Next.js, React y TypeScript. Base de datos en Postgres y Supabase. Automatizaciones con n8n self-hosted, webhooks tipados y colas. Pagos con Stripe, emails con Resend, mensajería con la API de WhatsApp Cloud. Deploy en Vercel y Cloudflare. Para lógica pesada o IA sumamos Python, FastAPI y modelos de OpenAI o Claude. Elegimos la herramienta según el problema, no al revés.",
+    a: "Frontend y full-stack con Next.js, React y TypeScript. Base de datos en Postgres y Supabase. Automatizaciones con n8n self-hosted, webhooks tipados y colas. Pagos con Mercado Pago, emails con Resend, mensajería con la API de WhatsApp Cloud. Deploy en Vercel y Cloudflare. Para lógica pesada o IA sumamos Python, FastAPI y modelos de OpenAI o Claude. Elegimos la herramienta según el problema, no al revés.",
   },
   {
     q: "¿Atienden pymes de cualquier rubro?",

@@ -12,8 +12,8 @@ const services = [
   {
     eyebrow: "02 · SaaS a medida",
     title: "Productos digitales propios.",
-    body: "Diseñamos y construimos SaaS internos o comerciales. Multi-tenant, billing con Stripe, auth moderna y panel admin desde día uno.",
-    bullets: ["Next.js · Supabase", "Stripe billing", "Multi-tenant"],
+    body: "Diseñamos y construimos SaaS internos o comerciales. Multi-tenant, cobros con Mercado Pago, auth moderna y panel admin desde día uno.",
+    bullets: ["Next.js · Supabase", "Cobros con Mercado Pago", "Multi-tenant"],
     icon: "saas",
   },
   {

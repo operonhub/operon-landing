@@ -139,7 +139,7 @@ function HeroArt() {
       {/* Small floating nodes */}
       {[
         { x: "12%", y: "20%", d: 0, label: "lead.in" },
-        { x: "82%", y: "18%", d: 0.2, label: "stripe.paid" },
+        { x: "82%", y: "18%", d: 0.2, label: "mp.paid" },
         { x: "78%", y: "78%", d: 0.4, label: "wa.notify" },
         { x: "10%", y: "76%", d: 0.6, label: "crm.sync" },
       ].map((n, i) => (
