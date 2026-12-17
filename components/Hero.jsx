@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import BalloonMark from "./BalloonMark";
+import Clientes from "./Clientes";
 import TypewriterWord from "./TypewriterWord";
 
 export default function Hero() {
@@ -25,7 +26,7 @@ export default function Hero() {
         aria-hidden
       />
 
-      <div className="shell relative pt-24 pb-28 lg:pt-28 lg:pb-36">
+      <div className="shell relative pt-24 pb-20 lg:pt-20 lg:pb-16">
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -37,16 +38,18 @@ export default function Hero() {
           <span className="font-mono-up text-mute">v2.0 · disponible para nuevos proyectos · BUE / AR</span>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-16 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-16 lg:gap-20 items-center">
           <div>
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.2, 0.65, 0.3, 0.95] }}
               className="font-display font-semibold text-ink leading-[0.94] tracking-tightest"
-              style={{ fontSize: "clamp(48px, 7.2vw, 104px)" }}
+              style={{ fontSize: "clamp(44px, 4.9vw, 70px)" }}
             >
-              Software que <em className="not-italic text-blue"><TypewriterWord text="flota" startDelay={600} /></em>.<br />
+              Software que{" "}
+              {/* "flota" + cursor + punto van juntos: si no entran, bajan juntos. */}
+              <span className="whitespace-nowrap"><em className="not-italic text-blue"><TypewriterWord text="flota" startDelay={600} /></em>.</span><br />
               <span className="italic font-medium text-mute">Procesos</span> que dejan de pesar.
             </motion.h1>
 
@@ -102,33 +105,13 @@ export default function Hero() {
           </div>
 
           {/* Hero art — flotando + grid orbital */}
-          <div className="relative h-[420px] lg:h-[540px]">
+          <div className="relative h-[420px] lg:h-[480px]">
             <HeroArt />
           </div>
         </div>
       </div>
 
-      {/* Marquee de stack */}
-      <div className="border-y border-line/70 bg-paper/60 backdrop-blur-sm">
-        <div className="overflow-hidden">
-          <div className="marquee-track flex gap-14 py-5 whitespace-nowrap font-mono-up text-mute">
-            {Array.from({ length: 2 }).map((_, i) => (
-              <div key={i} className="flex gap-14 shrink-0">
-                {[
-                  "Next.js", "Supabase", "Postgres", "TypeScript", "Stripe",
-                  "n8n", "Vercel", "Resend", "Cloudflare", "Tailwind",
-                  "Python · FastAPI", "OpenAI · Claude", "Whatsapp Cloud", "Hono", "Drizzle",
-                ].map((t) => (
-                  <span key={t} className="flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue/60" />
-                    {t}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Clientes />
     </section>
   );
 }

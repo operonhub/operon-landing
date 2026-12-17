@@ -14,6 +14,7 @@
   "dependencies": {
     "fontkit": "^2.0.4",
     "framer-motion": "11.11.9",
+    "geist": "^1.10.0",
     "next": "14.2.15",
     "react": "18.3.1",
     "react-dom": "18.3.1",

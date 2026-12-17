@@ -21,9 +21,9 @@ module.exports = {
         sol: "#F2C94C",
       },
       fontFamily: {
-        sans: ["Geist", "Helvetica Neue", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "Geist", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["var(--font-geist-sans)", "Helvetica Neue", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-geist-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       letterSpacing: { tightest: "-.035em" },
       maxWidth: { shell: "1320px" },

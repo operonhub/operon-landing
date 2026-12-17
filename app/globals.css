@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   --paper:#FBF9F4;
   --cream:#F2EFE6;
@@ -20,13 +18,13 @@
 
 html, body { background:#FBF9F4; color:#14130F; }
 body {
-  font-family: 'Geist', 'Helvetica Neue', system-ui, sans-serif;
+  font-family: var(--font-geist-sans), 'Helvetica Neue', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
 }
 
-.font-display { font-family: 'Space Grotesk', 'Geist', sans-serif; letter-spacing:-.025em; }
-.font-mono-up { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+.font-display { font-family: var(--font-display), var(--font-geist-sans), sans-serif; letter-spacing:-.025em; }
+.font-mono-up { font-family: var(--font-mono), ui-monospace, monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
 
 .shell { max-width:1320px; margin:0 auto; padding-left:48px; padding-right:48px; }
 @media (max-width:760px){ .shell { padding-left:22px; padding-right:22px; } }
@@ -50,6 +48,15 @@ body {
   100% { transform: translateX(-50%); }
 }
 .marquee-track { animation: marquee 38s linear infinite; }
+/* La cinta de clientes tiene links: se frena para poder hacer click. */
+.clientes-cinta:hover .marquee-track,
+.clientes-cinta:focus-within .marquee-track { animation-play-state: paused; }
+/* Las tarjetas aparecen y se van con un fundido en los bordes, no cortadas. */
+.clientes-cinta {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.clientes-cinta .marquee-track { animation-duration: 55s; }
 
 /* Float */
 @keyframes floaty {
@@ -137,6 +144,11 @@ a, button { transition: color .15s ease, background .15s ease, border-color .15s
   .pulse-dot {
     animation: none !important;
   }
+  /* Sin movimiento, la lista se acomoda en varias líneas y sin duplicados. */
+  .clientes-cinta .marquee-track { width: auto; justify-content: center; }
+  .clientes-cinta ul { min-width: 0; flex-shrink: 1; flex-wrap: wrap; justify-content: center; row-gap: 1rem; padding-inline: 1.5rem; }
+  .clientes-cinta .clientes-copia { display: none; }
+  .clientes-cinta { -webkit-mask-image: none; mask-image: none; }
 }
 
 /* ── Formulario de leads (/contanos-tu-proceso) ─────────────────────────────
@@ -183,7 +195,7 @@ a, button { transition: color .15s ease, background .15s ease, border-color .15s
 .radar-body h2,
 .radar-body h3 {
   scroll-margin-top: 96px;
-  font-family: 'Space Grotesk', 'Geist', sans-serif;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
   font-weight: 600;
   letter-spacing: -.025em;
   line-height: 1.12;
@@ -206,7 +218,7 @@ a, button { transition: color .15s ease, background .15s ease, border-color .15s
 .radar-body blockquote {
   border-left: 2px solid var(--blue);
   color: var(--mute);
-  font-family: 'Space Grotesk', 'Geist', sans-serif;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
   font-size: 1.1em;
   line-height: 1.55;
   padding-left: 1.25em;
@@ -216,7 +228,7 @@ a, button { transition: color .15s ease, background .15s ease, border-color .15s
   border-radius: 5px;
   background: var(--cream);
   padding: .08em .35em;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: .82em;
 }
 .radar-take {
@@ -230,7 +242,7 @@ a, button { transition: color .15s ease, background .15s ease, border-color .15s
 .radar-take > * + * { margin-top: 1em; }
 .radar-take-label {
   color: var(--blue);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: .14em;
   text-transform: uppercase;

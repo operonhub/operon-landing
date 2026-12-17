@@ -1,5 +1,23 @@
 import "./globals.css";
 import MetaPixel from "@/components/MetaPixel";
+import { GeistSans } from "geist/font/sans";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+
+// Las tres fuentes de la identidad, servidas desde el propio dominio.
+// Antes venían de un @import a Google Fonts que el navegador descartaba
+// por estar después de @tailwind, y la página se veía con fuentes del sistema.
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const SITE = "https://operonhub.com";
 
@@ -80,7 +98,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${GeistSans.variable} ${display.variable} ${mono.variable}`}>
       <body className="bg-paper text-ink antialiased">
         <MetaPixel />
         {children}
