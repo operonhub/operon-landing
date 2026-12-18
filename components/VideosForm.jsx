@@ -72,18 +72,13 @@ export default function VideosForm({ paquetes = [] }) {
         </div>
       </fieldset>
       <fieldset className="grid gap-3">
-        <legend className="mb-1 text-[15px] font-medium">¿Qué voz preferís? <span className="block font-normal text-mute">Tenemos muchas voces de mujer y de hombre. Escuchá un ejemplo de cada una; después elegimos juntos la que mejor va con tu negocio.</span></legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {[["Voz femenina", "/videos/voz-femenina.mp3"], ["Voz masculina", "/videos/voz-masculina.mp3"]].map(([v, src]) => (
-            <div key={v} className={`flex items-center gap-3 rounded-2xl border p-3 ${f.voz === v ? "border-blue bg-blue-soft" : "border-line bg-paper"}`}>
-              <button type="button" aria-label={`Escuchar ${v.toLowerCase()}`} onClick={() => { document.querySelectorAll("audio[data-voz]").forEach((a) => { if (a.dataset.voz !== v) { a.pause(); a.currentTime = 0; } }); const a = document.querySelector(`audio[data-voz="${v}"]`); a.paused ? a.play() : a.pause(); }}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-paper hover:bg-blue">▶</button>
-              <audio data-voz={v} src={src} preload="none" />
-              <button type="button" data-voz-opcion={v} onClick={() => setF({ ...f, voz: v })} className="flex-1 text-left text-[15px] font-medium">{v}{f.voz === v ? " ✓" : ""}</button>
-            </div>
+        <legend className="mb-1 text-[15px] font-medium">¿Qué voz preferís?</legend>
+        <div className="flex flex-wrap gap-2">
+          {["Voz femenina", "Voz masculina"].map((o) => (
+            <button type="button" key={o} data-voz-opcion={o} onClick={() => setF({ ...f, voz: o })}
+              className={`rounded-full border px-4 py-2.5 text-[14.5px] font-medium transition ${f.voz === o ? "border-blue bg-blue text-white" : "border-line bg-paper text-ink hover:border-blue"}`}>{o}</button>
           ))}
         </div>
-        <button type="button" onClick={() => setF({ ...f, voz: "Me da igual" })} className={`w-fit rounded-full border px-4 py-2 text-[14px] font-medium ${f.voz === "Me da igual" ? "border-blue bg-blue text-white" : "border-line bg-paper"}`}>Me da igual</button>
       </fieldset>
       {paquetes.length > 0 && (
         <label className="grid gap-2 text-[15px] font-medium">¿Qué paquete te interesa? <span className="font-normal text-mute">(opcional)</span>
