@@ -11,6 +11,12 @@ const PAQUETES = [
   { nombre: "Pack 5 videos", precio: "$100.000", detalle: "$20.000 por video. Para un mes de publicaciones.", destacado: true },
   { nombre: "Pack 10 videos", precio: "$180.000", antes: "$200.000", promo: "Promo de lanzamiento", detalle: "$18.000 por video. Para dos meses, o publicar más seguido." },
 ];
+const CURSO = {
+  nombre: "Aprender a hacer estos videos",
+  precio: "$300.000",
+  detalle: "Clases 1 a 1 por videollamada: te mostramos todo el proceso, desde la idea y el guion hasta el video final, y hacés tu primer video con nosotros.",
+  requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta paga en ElevenLabs (para la voz)", "Las herramientas que usamos: te decimos cuáles y dónde conseguirlas"],
+};
 const TIPOS = [
   { titulo: "Con una historia", texto: "Un personaje, un problema y un giro. Engancha aunque no conozcan tu marca.", videos: [[10, "El funebrero · Operon"], [4, "Curifutbol · 717 mil"], [5, "Curifutbol · 265 mil"]] },
   { titulo: "Para promocionar un producto", texto: "Tus productos, precios y novedades, con tu estética.", videos: [[7, "Llegó lo nuevo · CHAO"], [8, "Para regalar · CHAO"]] },
@@ -119,6 +125,19 @@ export default function VideosPage() {
                 </div>
               ))}
             </div>
+            <div className="mt-6 grid gap-6 rounded-3xl bg-ink p-7 text-paper md:grid-cols-[1.1fr_.9fr] md:items-center">
+              <div>
+                <div className="font-mono-up text-sol">¿Querés hacerlos vos?</div>
+                <div className="mt-3 text-[22px] font-medium">{CURSO.nombre}</div>
+                <div className="mt-3 font-display text-[44px] font-bold leading-none">{CURSO.precio}</div>
+                <p className="mt-3 max-w-[52ch] text-[15px] text-paper/75">{CURSO.detalle}</p>
+                <a href="#quiero" className="mt-6 inline-flex rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink">Quiero aprender</a>
+              </div>
+              <div className="rounded-2xl bg-white/10 p-5">
+                <div className="mb-3 text-[15px] font-medium">Qué necesitás tener</div>
+                <ul className="grid gap-2 text-[15px] text-paper/85">{CURSO.requisitos.map((r) => <li key={r} className="flex gap-2"><span className="text-sol">✓</span>{r}</li>)}</ul>
+              </div>
+            </div>
             <div className="mt-8 rounded-3xl border border-line bg-white p-6">
               <div className="mb-3 text-[15px] font-medium">Cada video incluye</div>
               <ul className="grid gap-2 text-[15px] text-ink/85 sm:grid-cols-2 lg:grid-cols-3">{INCLUYE.map((i) => <li key={i} className="flex gap-2"><span className="text-blue">✓</span>{i}</li>)}</ul>
@@ -144,7 +163,7 @@ export default function VideosPage() {
               <h2 className="font-display font-semibold leading-[1] tracking-tightest" style={{ fontSize: "clamp(32px, 4.6vw, 56px)" }}>¿Querés <span className="text-blue">tu video</span>?</h2>
               <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.6] text-mute">Completá estos datos y escribinos por WhatsApp con un toque.</p>
             </div>
-            <VideosForm paquetes={PAQUETES} />
+            <VideosForm paquetes={[...PAQUETES, { nombre: CURSO.nombre }]} />
           </div>
         </section>
       </main>
