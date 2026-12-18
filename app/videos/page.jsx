@@ -16,7 +16,7 @@ const CURSO = {
   nombre: "Aprender a hacer estos videos",
   precio: "$300.000",
   detalle: "Clases 1 a 1 por videollamada: te mostramos todo el proceso, desde la idea y el guion hasta el video final, y hacés tu primer video con nosotros.",
-  requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta paga en ElevenLabs (para la voz)", "Las herramientas que usamos: te decimos cuáles y dónde conseguirlas"],
+  requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta en ElevenLabs (para la voz)", "Las herramientas que usamos: te decimos cuáles y dónde conseguirlas"],
 };
 const TIPOS = [
   { titulo: "Con una historia", texto: "Un personaje, un problema y un giro. Engancha aunque no conozcan tu marca.", videos: [[10, "El funebrero · Operon"], [4, "Curifutbol · 717 mil"], [5, "Curifutbol · 265 mil"]] },
