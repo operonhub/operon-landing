@@ -20,6 +20,7 @@ export default function Nav() {
           <a href="/#servicios" className="hover:text-blue">Servicios</a>
           <a href="/#proyectos" className="hover:text-blue">Proyectos</a>
           <a href="/#proceso" className="hover:text-blue">Proceso</a>
+          <Link href="/videos" className="hover:text-blue">Videos</Link>
           <a href="/#diferencial" className="hover:text-blue">Por qué Operon</a>
           <a href="/#faq" className="hover:text-blue">FAQ</a>
         </nav>

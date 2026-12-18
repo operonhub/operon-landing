@@ -9,6 +9,7 @@ const columns = [
       { label: "Servicios",      href: "/#servicios" },
       { label: "Proyectos",      href: "/#proyectos" },
       { label: "Proceso",        href: "/#proceso" },
+      { label: "Videos animados", href: "/videos" },
       { label: "Por qué Operon", href: "/#diferencial" },
     ],
   },
