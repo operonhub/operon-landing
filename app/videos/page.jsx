@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import VideosForm from "@/components/VideosForm";
 import ContactModal from "@/components/ContactModal";
+import VideoSonido from "@/components/VideoSonido";
 
 const SITE = "https://operonhub.com";
 
@@ -32,12 +33,7 @@ export const metadata = {
   openGraph: { type: "website", url: `${SITE}/videos`, title: "Videos animados para tu negocio · Operon", description: "Videos dibujados con voz y subtítulos, listos para Reels y TikTok." },
 };
 
-const Video = ({ n, etiqueta }) => (
-  <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink">
-    <video src={`/videos/v${n}.mp4`} poster={`/videos/v${n}.jpg`} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-    <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-1 text-[12px] font-medium text-white">{etiqueta}</span>
-  </div>
-);
+const Video = ({ n, etiqueta }) => <VideoSonido src={`/videos/v${n}.mp4`} poster={`/videos/v${n}.jpg`} etiqueta={etiqueta} className="aspect-[9/16]" />;
 
 export default function VideosPage() {
   return (
@@ -63,7 +59,7 @@ export default function VideosPage() {
             </div>
           </div>
           <div className="mx-auto w-[min(290px,72vw)] rotate-[3deg] rounded-[36px] bg-gradient-to-br from-[#2a3350] via-[#8fa0c8] to-[#222a48] p-2.5 shadow-[0_30px_70px_rgba(0,0,20,.35)]">
-            <video src="/videos/v1.mp4" poster="/videos/v1.jpg" autoPlay muted loop playsInline className="aspect-[9/16] w-full rounded-[28px] object-cover" />
+            <VideoSonido src="/videos/v1.mp4" poster="/videos/v1.jpg" className="aspect-[9/16] w-full" redondeo="rounded-[28px]" />
           </div>
         </section>
 
@@ -84,6 +80,10 @@ export default function VideosPage() {
                 ))}
               </div>
               <p className="mt-4 text-[12.5px] text-white/60">Datos de TikTok Studio y de Instagram al 18/12/2026, desde que se abrieron las cuentas.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a href="https://www.tiktok.com/@curifutbolarg" target="_blank" rel="noopener" className="rounded-full bg-white px-4 py-2 text-[14px] font-medium text-blue hover:bg-sol hover:text-ink">Ver en TikTok ↗</a>
+                <a href="https://www.instagram.com/curifutbolarg/" target="_blank" rel="noopener" className="rounded-full bg-white px-4 py-2 text-[14px] font-medium text-blue hover:bg-sol hover:text-ink">Ver en Instagram ↗</a>
+              </div>
               <a href="https://www.tiktok.com/@cronicasdeltabler" target="_blank" rel="noopener" className="mt-5 flex items-center gap-4 rounded-2xl bg-white/10 p-4 hover:bg-white/15">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-2xl text-ink">♟</span>
                 <span className="flex-1"><span className="block font-medium">Crónicas del Tablero · historias de ajedrez</span><span className="block text-[13.5px] text-white/75">Un nicho chico: +85 mil vistas en 16 videos y uno con 35 mil. En TikTok, al 18/12/2026.</span></span>

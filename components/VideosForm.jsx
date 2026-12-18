@@ -12,7 +12,7 @@ const OPCIONES = [
 ];
 
 export default function VideosForm({ paquetes = [] }) {
-  const [f, setF] = useState({ nombre: "", apellido: "", instagram: "", video: "", voz: "", paquete: "", website: "" });
+  const [f, setF] = useState({ nombre: "", instagram: "", video: "", voz: "", paquete: "", website: "" });
   const [err, setErr] = useState({});
   const [url, setUrl] = useState("");
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErr({ ...err, [k]: false }); };
@@ -20,13 +20,13 @@ export default function VideosForm({ paquetes = [] }) {
   function enviar(e) {
     e.preventDefault();
     if (f.website) return;
-    const falta = { nombre: !f.nombre.trim(), apellido: !f.apellido.trim(), instagram: !f.instagram.trim(), video: !f.video };
+    const falta = { nombre: !f.nombre.trim(), instagram: !f.instagram.trim(), video: !f.video };
     if (Object.values(falta).some(Boolean)) { setErr(falta); return; }
     const ig = f.instagram.trim().replace(/^@?/, "@");
     const lineas = [
       "Hola Operon! Quiero un video para mi negocio.",
       "",
-      `Nombre: ${f.nombre.trim()} ${f.apellido.trim()}`,
+      `Nombre: ${f.nombre.trim()}`,
       `Instagram del negocio: ${ig}`,
       `Tipo de video: ${f.video}`,
     ];
@@ -51,14 +51,9 @@ export default function VideosForm({ paquetes = [] }) {
   const campo = (k) => `lead-input${err[k] ? "" : ""}`;
   return (
     <form onSubmit={enviar} noValidate className="grid gap-5 rounded-3xl border border-line bg-white p-6 shadow-[0_20px_50px_rgba(20,19,15,.08)] sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-2 text-[15px] font-medium">Nombre
-          <input name="nombre" className={campo("nombre")} aria-invalid={!!err.nombre} value={f.nombre} onChange={set("nombre")} autoComplete="given-name" placeholder="Ej: Laura" />
-        </label>
-        <label className="grid gap-2 text-[15px] font-medium">Apellido
-          <input name="apellido" className={campo("apellido")} aria-invalid={!!err.apellido} value={f.apellido} onChange={set("apellido")} autoComplete="family-name" placeholder="Ej: Gómez" />
-        </label>
-      </div>
+      <label className="grid gap-2 text-[15px] font-medium">Tu nombre
+        <input name="nombre" className={campo("nombre")} aria-invalid={!!err.nombre} value={f.nombre} onChange={set("nombre")} autoComplete="given-name" placeholder="Ej: Laura" />
+      </label>
       <label className="grid gap-2 text-[15px] font-medium">Instagram del negocio
         <input name="instagram" className={campo("instagram")} aria-invalid={!!err.instagram} value={f.instagram} onChange={set("instagram")} autoCapitalize="off" placeholder="@tunegocio" />
       </label>
