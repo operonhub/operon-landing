@@ -24,7 +24,7 @@ const TIPOS = [
   { titulo: "Para mostrar tu web o tienda online", texto: "Cómo se compra, paso a paso, con capturas reales de tu sitio.", videos: [[9, "Así se navega · CHAO"]] },
   { titulo: "Demostración de tu producto o app", texto: "Qué problema resuelve y cómo se usa, con la pantalla real.", videos: [[1, "El aumento · Operon"], [2, "El papel perdido · Operon"], [3, "La cuenta · Operon"]] },
 ];
-const INCLUYE = ["Guion con gancho, pensado para tu negocio", "Voz en off femenina o masculina", "Dibujos animados y efectos de sonido", "Subtítulos grandes", "Portada y texto para el posteo", "Formato vertical para Reels, TikTok y Shorts"];
+const INCLUYE = ["Duración de 30 a 45 segundos", "Guion con gancho, pensado para tu negocio", "Voz en off femenina o masculina", "Dibujos animados y efectos de sonido", "Subtítulos grandes", "Portada y texto para el posteo", "Formato vertical para Reels, TikTok y Shorts"];
 
 export const metadata = {
   title: "Videos animados para tu negocio",

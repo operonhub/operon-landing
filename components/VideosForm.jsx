@@ -22,12 +22,12 @@ export default function VideosForm({ paquetes = [] }) {
     if (f.website) return;
     const falta = { nombre: !f.nombre.trim(), instagram: !f.instagram.trim(), video: !f.video };
     if (Object.values(falta).some(Boolean)) { setErr(falta); return; }
-    const ig = f.instagram.trim().replace(/^@?/, "@");
+    const raw = f.instagram.trim(), ig = /[./]/.test(raw) ? raw : raw.replace(/^@?/, "@");
     const lineas = [
       "Hola Operon! Quiero un video para mi negocio.",
       "",
       `Nombre: ${f.nombre.trim()}`,
-      `Instagram del negocio: ${ig}`,
+      `Instagram o web del negocio: ${ig}`,
       `Tipo de video: ${f.video}`,
     ];
     if (f.voz) lineas.push(`Voz: ${f.voz}`);
@@ -54,8 +54,8 @@ export default function VideosForm({ paquetes = [] }) {
       <label className="grid gap-2 text-[15px] font-medium">Tu nombre
         <input name="nombre" className={campo("nombre")} aria-invalid={!!err.nombre} value={f.nombre} onChange={set("nombre")} autoComplete="given-name" placeholder="Ej: Laura" />
       </label>
-      <label className="grid gap-2 text-[15px] font-medium">Instagram del negocio
-        <input name="instagram" className={campo("instagram")} aria-invalid={!!err.instagram} value={f.instagram} onChange={set("instagram")} autoCapitalize="off" placeholder="@tunegocio" />
+      <label className="grid gap-2 text-[15px] font-medium">Instagram o web del negocio
+        <input name="instagram" className={campo("instagram")} aria-invalid={!!err.instagram} value={f.instagram} onChange={set("instagram")} autoCapitalize="off" placeholder="@tunegocio o tunegocio.com" />
       </label>
       <fieldset className="grid gap-3">
         <legend className={`mb-1 text-[15px] font-medium ${err.video ? "text-[#cf6a5c]" : ""}`}>¿Qué tipo de video querés?{err.video ? " Elegí una opción." : ""}</legend>
