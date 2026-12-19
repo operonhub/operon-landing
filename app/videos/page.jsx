@@ -15,10 +15,11 @@ const PAQUETES = [
   { nombre: "Pack 10 videos", precio: "$180.000", antes: "$200.000", promo: "Promo de lanzamiento", detalle: "$18.000 por video. Para dos meses, o publicar más seguido." },
 ];
 const CURSO = {
-  nombre: "Aprender a hacer estos videos",
-  precio: "$50.000",
-  detalle: "Un curso en video, paso a paso: te mostramos todo el proceso, desde la idea y el guion hasta el video final. Lo mirás a tu ritmo y hacés tu primer video siguiendo cada paso.",
-  requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta en ElevenLabs (para la voz)", "Incluye OPERONSTUDIO, el programa con el que hacemos los videos"],
+  nombre: "Carpeta OPERONSTUDIO",
+  precio: "$50.000", // si cambia, cambiar también CARPETA.precio en lib/carpeta.js
+  detalle: "El programa con el que hacemos estos videos, listo para usar con Claude. Trae dos videos: uno te muestra cómo instalarlo y el otro cómo se hace un video de principio a fin.",
+  incluye: ["OPERONSTUDIO, el programa que arma los videos", "Video: cómo instalarlo, paso a paso", "Video: cómo se hacen estos videos", "Dibujos listos, tus fotos y tu logo, portadas automáticas", "Ejemplos para probar sin gastar crédito de voz", "Licencia para hacer videos para vos o para tus clientes"],
+  requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta en ElevenLabs (para la voz)"],
 };
 const TIPOS = [
   { titulo: "Con una historia", texto: "Un personaje, un problema y un giro. Engancha aunque no conozcan tu marca.", videos: [[10, "El funebrero · Operon"], [4, "Curifutbol · 717 mil"], [5, "Curifutbol · 265 mil"]] },
@@ -58,10 +59,11 @@ export default function VideosPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quiero" className="rounded-2xl bg-blue px-6 py-4 text-[17px] font-medium text-white hover:bg-blue-deep">Quiero mi video →</a>
               <a href="#precios" className="rounded-2xl border border-line bg-white px-6 py-4 text-[17px] font-medium hover:border-blue">Ver precios</a>
+              <a href="#carpeta" className="rounded-2xl bg-ink px-6 py-4 text-[17px] font-medium text-paper hover:bg-ink/90">Quiero hacerlo yo →</a>
             </div>
           </div>
           <div className="mx-auto w-[min(290px,72vw)] rotate-[3deg] rounded-[36px] bg-gradient-to-br from-[#2a3350] via-[#8fa0c8] to-[#222a48] p-2.5 shadow-[0_30px_70px_rgba(0,0,20,.35)]">
-            <VideoSonido src="/videos/v1.mp4" poster="/videos/v1.jpg" className="aspect-[9/16] w-full" redondeo="rounded-[28px]" />
+            <VideoSonido src="/videos/reel-negocios.mp4" poster="/videos/reel-negocios.jpg" className="aspect-[9/16] w-full" redondeo="rounded-[28px]" />
           </div>
         </section>
 
@@ -90,6 +92,33 @@ export default function VideosPage() {
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-2xl text-ink">♟</span>
                 <span className="flex-1"><span className="block font-medium">Crónicas del Tablero · historias de ajedrez</span><span className="block text-[13.5px] text-white/75">Un nicho chico: +85 mil vistas en 16 videos y uno con 35 mil. En TikTok, al 18/12/2026.</span></span>
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- la carpeta */}
+        <section id="carpeta" className="relative bg-ink py-16 text-paper lg:py-24">
+          <div className="shell">
+            <div className="mb-4 font-mono-up text-sol">§ Hacelos vos</div>
+            <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-start">
+              <div>
+                <h2 className="font-display font-semibold leading-[1] tracking-tightest" style={{ fontSize: "clamp(32px, 4.6vw, 56px)" }}>{CURSO.nombre}</h2>
+                <div className="mt-5 flex items-baseline gap-3"><span className="font-display text-[56px] font-bold leading-none text-sol">{CURSO.precio}</span><span className="text-[15px] text-paper/70">pago único</span></div>
+                <p className="mt-5 max-w-[52ch] text-[17px] leading-[1.6] text-paper/80">{CURSO.detalle}</p>
+                <ul className="mt-6 grid gap-2 text-[15.5px] text-paper/90">{CURSO.incluye.map((r) => <li key={r} className="flex gap-2"><span className="text-sol">✓</span>{r}</li>)}</ul>
+                <div className="mt-8">
+                  {mpListo() ? <><ComprarCarpeta className="inline-flex justify-center rounded-2xl bg-sol px-6 py-4 text-[17px] font-medium text-ink disabled:opacity-60" /><p className="mt-2 text-[13px] text-paper/60">Pagás con Mercado Pago y la carpeta se descarga sola.</p></>
+                    : <a href="#quiero" className="inline-flex rounded-2xl bg-sol px-6 py-4 text-[17px] font-medium text-ink">Quiero la carpeta</a>}
+                </div>
+                <div className="mt-8 rounded-2xl bg-white/10 p-5">
+                  <div className="mb-3 text-[15px] font-medium">Qué necesitás tener</div>
+                  <ul className="grid gap-2 text-[15px] text-paper/85">{CURSO.requisitos.map((r) => <li key={r} className="flex gap-2"><span className="text-sol">•</span>{r}</li>)}</ul>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4 sm:gap-6">
+                <div><VideoSonido src="/videos/carpeta-instalar.mp4" poster="/videos/carpeta-instalar.jpg" className="aspect-[9/16] w-full" /><div className="mt-2 text-[14px] text-paper/70">Cómo se instala</div></div>
+                <div><VideoSonido src="/videos/carpeta-tutorial.mp4" poster="/videos/carpeta-tutorial.jpg" className="aspect-[9/16] w-full" /><div className="mt-2 text-[14px] text-paper/70">Cómo se hace un video</div></div>
+              </div>
             </div>
           </div>
         </section>
@@ -127,19 +156,10 @@ export default function VideosPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-6 grid gap-6 rounded-3xl bg-ink p-7 text-paper md:grid-cols-[1.1fr_.9fr] md:items-center">
-              <div>
-                <div className="font-mono-up text-sol">¿Querés hacerlos vos?</div>
-                <div className="mt-3 text-[22px] font-medium">{CURSO.nombre}</div>
-                <div className="mt-3 font-display text-[44px] font-bold leading-none">{CURSO.precio}</div>
-                <p className="mt-3 max-w-[52ch] text-[15px] text-paper/75">{CURSO.detalle}</p>
-                {mpListo() ? <div className="mt-6"><ComprarCarpeta className="inline-flex justify-center rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink disabled:opacity-60" /><p className="mt-2 text-[13px] text-paper/60">Pagás con Mercado Pago y la carpeta se descarga sola.</p></div> : <a href="#quiero" className="mt-6 inline-flex rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink">Quiero aprender</a>}
-              </div>
-              <div className="rounded-2xl bg-white/10 p-5">
-                <div className="mb-3 text-[15px] font-medium">Qué necesitás tener</div>
-                <ul className="grid gap-2 text-[15px] text-paper/85">{CURSO.requisitos.map((r) => <li key={r} className="flex gap-2"><span className="text-sol">✓</span>{r}</li>)}</ul>
-              </div>
-            </div>
+            <a href="#carpeta" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-ink p-6 text-paper hover:bg-ink/90">
+              <span><span className="font-mono-up text-sol">¿Querés hacerlos vos?</span><span className="mt-1 block text-[18px] font-medium">Carpeta OPERONSTUDIO · {CURSO.precio}</span></span>
+              <span className="rounded-2xl bg-sol px-5 py-3 font-medium text-ink">Ver la carpeta ↑</span>
+            </a>
             <div className="mt-8 rounded-3xl border border-line bg-white p-6">
               <div className="mb-3 text-[15px] font-medium">Cada video incluye</div>
               <ul className="grid gap-2 text-[15px] text-ink/85 sm:grid-cols-2 lg:grid-cols-3">{INCLUYE.map((i) => <li key={i} className="flex gap-2"><span className="text-blue">✓</span>{i}</li>)}</ul>
