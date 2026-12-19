@@ -17,8 +17,8 @@ const PAQUETES = [
 const CURSO = {
   nombre: "Carpeta OPERONSTUDIO",
   precio: "$50.000", // si cambia, cambiar también CARPETA.precio en lib/carpeta.js
-  detalle: "El programa con el que hacemos estos videos, listo para usar con Claude. Trae dos videos: uno te muestra cómo instalarlo y el otro cómo se hace un video de principio a fin.",
-  incluye: ["OPERONSTUDIO, el programa que arma los videos", "Video: cómo instalarlo, paso a paso", "Video: cómo se hacen estos videos", "Dibujos listos, tus fotos y tu logo, portadas automáticas", "Ejemplos para probar sin gastar crédito de voz", "Licencia para hacer videos para vos o para tus clientes"],
+  detalle: "El programa con el que hacemos estos videos, listo para usar con Claude, y un video que te muestra cómo instalarlo. Después, Claude te guía paso a paso en cada video.",
+  incluye: ["OPERONSTUDIO, el programa que arma los videos", "Video: cómo instalarlo, paso a paso", "Claude te guía en cada video: te propone ganchos y cierres para elegir", "Dibujos listos, tus fotos y tu logo, portadas automáticas", "Ejemplos para probar sin gastar crédito de voz", "Licencia para hacer videos para vos o para tus clientes"],
   requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta en ElevenLabs (para la voz)"],
 };
 const TIPOS = [
@@ -115,9 +115,8 @@ export default function VideosPage() {
                   <ul className="grid gap-2 text-[15px] text-paper/85">{CURSO.requisitos.map((r) => <li key={r} className="flex gap-2"><span className="text-sol">•</span>{r}</li>)}</ul>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                <div><VideoSonido src="/videos/carpeta-instalar.mp4" poster="/videos/carpeta-instalar.jpg" className="aspect-[9/16] w-full" /><div className="mt-2 text-[14px] text-paper/70">Cómo se instala</div></div>
-                <div><VideoSonido src="/videos/carpeta-tutorial.mp4" poster="/videos/carpeta-tutorial.jpg" className="aspect-[9/16] w-full" /><div className="mt-2 text-[14px] text-paper/70">Cómo se hace un video</div></div>
+              <div className="mx-auto w-[min(340px,80vw)]">
+                <VideoSonido src="/videos/carpeta-instalar.mp4" poster="/videos/carpeta-instalar.jpg" className="aspect-[9/16] w-full" /><div className="mt-2 text-center text-[14px] text-paper/70">Así se instala la carpeta</div>
               </div>
             </div>
           </div>
