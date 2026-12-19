@@ -12,6 +12,7 @@
     "validate:radar:publish": "node scripts/validate-radar.mjs --strict --verify-urls --auto-publish"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.0",
     "fontkit": "^2.0.4",
     "framer-motion": "11.11.9",
     "geist": "^1.10.0",
