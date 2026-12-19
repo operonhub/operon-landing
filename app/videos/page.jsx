@@ -133,7 +133,7 @@ export default function VideosPage() {
                 <div className="mt-3 text-[22px] font-medium">{CURSO.nombre}</div>
                 <div className="mt-3 font-display text-[44px] font-bold leading-none">{CURSO.precio}</div>
                 <p className="mt-3 max-w-[52ch] text-[15px] text-paper/75">{CURSO.detalle}</p>
-                {mpListo() ? <div className="mt-6"><ComprarCarpeta className="inline-flex rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink disabled:opacity-60" /><p className="mt-2 text-[13px] text-paper/60">Pagás con Mercado Pago y la carpeta se descarga sola.</p></div> : <a href="#quiero" className="mt-6 inline-flex rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink">Quiero aprender</a>}
+                {mpListo() ? <div className="mt-6"><ComprarCarpeta className="inline-flex justify-center rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink disabled:opacity-60" /><p className="mt-2 text-[13px] text-paper/60">Pagás con Mercado Pago y la carpeta se descarga sola.</p></div> : <a href="#quiero" className="mt-6 inline-flex rounded-2xl bg-sol px-5 py-3.5 font-medium text-ink">Quiero aprender</a>}
               </div>
               <div className="rounded-2xl bg-white/10 p-5">
                 <div className="mb-3 text-[15px] font-medium">Qué necesitás tener</div>
