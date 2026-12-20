@@ -23,7 +23,7 @@ export default async function Descarga({ searchParams }) {
           <h1 className="mt-3 font-display text-[40px] font-bold leading-tight">{titulo}</h1>
           {v.ok && <>
             <p className="mt-4 text-[16px] text-paper/80">La descarga empieza sola. Adentro está OPERONSTUDIO y el tutorial; abrí primero el archivo LEEME-PRIMERO.txt.</p>
-            <p className="mt-2 text-[14px] text-paper/60">También te mandamos el link por mail, para que la vuelvas a bajar cuando quieras.</p>
+            <p className="mt-2 text-[14px] text-paper/60">Guardá esta página en favoritos: con este mismo link podés volver a descargarla cuando quieras.</p>
             <DescargaAuto href={`/api/carpeta/descarga?order_id=${encodeURIComponent(id)}&ref=${encodeURIComponent(ref)}`} />
           </>}
           {v.estado === "pendiente" && <p className="mt-4 text-[16px] text-paper/80">Cuando Mercado Pago lo acredite, volvé a abrir este mismo link y la descarga va a arrancar sola.</p>}
