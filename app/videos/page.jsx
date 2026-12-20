@@ -17,7 +17,7 @@ const PAQUETES = [
 const CURSO = {
   nombre: "Carpeta OPERONSTUDIO",
   precio: "$50.000", // si cambia, cambiar también CARPETA.precio en lib/carpeta.js
-  detalle: "El programa con el que hacemos estos videos, listo para usar con Claude, y un video que te muestra cómo instalarlo. Después, Claude te guía paso a paso en cada video.",
+  detalle: "El programa de Operon para hacer videos como estos, listo para usar con Claude, y un video que te muestra cómo instalarlo. Después, Claude te guía paso a paso en cada video.",
   incluye: ["OPERONSTUDIO, el programa que arma los videos", "Video: cómo instalarlo, paso a paso", "Claude te guía en cada video: te propone ganchos y cierres para elegir", "Dibujos listos, tus fotos y tu logo, portadas automáticas", "Ejemplos para probar sin gastar crédito de voz", "Licencia para hacer videos para vos o para tus clientes"],
   requisitos: ["Computadora con Windows o Mac", "Plan pago de Claude (Pro o Max)", "Cuenta en ElevenLabs (para la voz)"],
 };
