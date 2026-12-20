@@ -4,7 +4,7 @@ import VideosForm from "@/components/VideosForm";
 import ContactModal from "@/components/ContactModal";
 import VideoSonido from "@/components/VideoSonido";
 import ComprarCarpeta from "@/components/ComprarCarpeta";
-import { mpListo } from "@/lib/carpeta";
+import { mpListo, WHATSAPP_CARPETA } from "@/lib/carpeta";
 
 const SITE = "https://operonhub.com";
 
@@ -108,7 +108,7 @@ export default function VideosPage() {
                 <ul className="mt-6 grid gap-2 text-[15.5px] text-paper/90">{CURSO.incluye.map((r) => <li key={r} className="flex gap-2"><span className="text-sol">✓</span>{r}</li>)}</ul>
                 <div className="mt-8">
                   {mpListo() ? <><ComprarCarpeta className="inline-flex justify-center rounded-2xl bg-sol px-6 py-4 text-[17px] font-medium text-ink disabled:opacity-60" /><p className="mt-2 text-[13px] text-paper/60">Pagás con Mercado Pago y la carpeta se descarga sola.</p></>
-                    : <a href="#quiero" className="inline-flex rounded-2xl bg-sol px-6 py-4 text-[17px] font-medium text-ink">Quiero la carpeta</a>}
+                    : <><a href={WHATSAPP_CARPETA} target="_blank" rel="noopener" className="inline-flex rounded-2xl bg-sol px-6 py-4 text-[17px] font-medium text-ink">Quiero la carpeta</a><p className="mt-2 text-[13px] text-paper/60">Te abre WhatsApp con el mensaje listo. Te pasamos cómo pagar y te mandamos la carpeta.</p></>}
                 </div>
                 <div className="mt-8 rounded-2xl bg-white/10 p-5">
                   <div className="mb-3 text-[15px] font-medium">Qué necesitás tener</div>
